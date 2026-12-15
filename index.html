@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>史羽梵 | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <style>
+    :root {
+      --bg: #0b0b0b;
+      --card-bg: #101010;
+      --border: #1c1c1c;
+      --text-primary: #f2f2f2;
+      --text-secondary: #999;
+      --accent: #7692FF;
+      --gap: 24px;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: "MiSans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.65;
+      cursor: none;
+    }
+    .cursor-dot, .cursor-ring {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .cursor-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+    }
+    .cursor-ring {
+      width: 32px;
+      height: 32px;
+      border: 1px solid rgba(118,146,255,0.4);
+      transition: transform 0.15s ease, width 0.2s, height 0.2s;
+    }
+    .cursor-ring.hover {
+      width: 52px;
+      height: 52px;
+    }
+    .container {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+      padding: 64px 0;
+    }
+    section {
+      margin-bottom: 96px;
+    }
+    .section-title {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 32px;
+    }
+    .profile-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .profile-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 8px 0;
+    }
+    .tag {
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    .btn-group {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .intern-item {
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 24px;
+      margin-bottom: 20px;
+    }
+    .intern-info h3 {
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .intern-info p {
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+    .intern-track {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+    }
+    .mini-card {
+      min-width: 140px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      height: 100px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #666;
+      font-size: 13px;
+    }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .filter-chip {
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+    .filter-chip.active {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .group-title {
+      color: var(--text-secondary);
+      font-size: 14px;
+      margin: 28px 0 12px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--gap);
+    }
+    .card {
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      overflow: hidden;
+      transition: 0.2s ease;
+    }
+    .card:hover {
+      border-color: #333;
+      transform: scale(1.02);
+    }
+    .card-img {
+      height: 180px;
+      background: repeating-linear-gradient(45deg, #141414, #141414 8px, #181818 8px, #181818 16px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #555;
+      font-size: 13px;
+    }
+    .card-body {
+      padding: 16px;
+    }
+    .card-title {
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+    .card-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    .self-note {
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      padding: 28px;
+    }
+    .self-note p {
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+    @media (max-width:768px) {
+      .intern-item {
+        grid-template-columns: 1fr;
+      }
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width:480px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="cursor-dot" id="dot"></div>
+  <div class="cursor-ring" id="ring"></div>
+  <div class="container">
+    <!-- 1. 个人简介 -->
+    <section class="profile">
+      <h2 class="section-title">Profile</h2>
+      <div class="profile-wrap">
+        <h1>史羽梵</h1>
+        <p>【待填：院校、专业、研究方向】</p>
+        <div class="profile-tags">
+          <span class="tag">采写选题</span>
+          <span class="tag">数据新闻</span>
+          <span class="tag">视觉设计</span>
+          <span class="tag">视频包装</span>
+          <span class="tag">信息可视化</span>
+        </div>
+        <p>【待填：个人简短介绍，特长、职业方向】</p>
+        <div class="btn-group">
+          <a class="btn" href="assets/resume.pdf" target="_blank">下载简历</a>
+          <a class="btn" href="mailto:xxx@xxx.com">联系邮箱</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 实习经历 -->
+    <section class="internships">
+      <h2 class="section-title">Practice</h2>
+      <div class="intern-item">
+        <div class="intern-info">
+          <h3>国家地理中文网｜【岗位待填】</h3>
+          <p>【待填：实习时间、核心工作、成果要点】</p>
+        </div>
+        <div class="intern-track">
+          <div class="mini-card">作品占位</div>
+          <div class="mini-card">作品占位</div>
+        </div>
+      </div>
+      <div class="intern-item">
+        <div class="intern-info">
+          <h3>南京日报｜【岗位待填】</h3>
+          <p>【待填：实习时间、核心工作、成果要点】</p>
+        </div>
+        <div class="intern-track">
+          <div class="mini-card">作品占位</div>
+          <div class="mini-card">作品占位</div>
+        </div>
+      </div>
+      <div class="intern-item">
+        <div class="intern-info">
+          <h3>新潮｜【岗位待填】</h3>
+          <p>【待填：实习时间、核心工作、成果要点】</p>
+        </div>
+        <div class="intern-track">
+          <div class="mini-card">作品占位</div>
+          <div class="mini-card">作品占位</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 作品区 -->
+    <section class="works">
+      <h2 class="section-title">Works</h2>
+      <div class="filter-bar">
+        <div class="filter-chip active" data-filter="all">全部</div>
+        <div class="filter-chip" data-filter="news">新闻与内容</div>
+        <div class="filter-chip" data-filter="design">视觉设计</div>
+      </div>
+
+      <!-- 新闻与内容 -->
+      <div class="work-group" data-cat="news">
+        <div class="group-title">新闻与内容</div>
+        <div class="grid">
+          <div class="card">
+            <div class="card-img">封面待补</div>
+            <div class="card-body">
+              <div class="card-title">新闻作品标题【待填】</div>
+              <div class="card-desc">平台｜分工｜数据【待填】</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-img">封面待补</div>
+            <div class="card-body">
+              <div class="card-title">新闻视频标题【待填】</div>
+              <div class="card-desc">平台｜分工｜数据【待填】</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 视觉设计分组 -->
+      <div class="work-group" data-cat="design">
+        <div class="group-title">图文排版 · Plog & 排版样章</div>
+        <div class="grid">
+          <div class="card">
+            <div class="card-img">Plog封面待补</div>
+            <div class="card-body">
+              <div class="card-title">月度Plog【待填】</div>
+              <div class="card-desc">图文排版｜【描述待填】</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-img">样章封面待补</div>
+            <div class="card-body">
+              <div class="card-title">排版样章【待填】</div>
+              <div class="card-desc">版式设计｜【描述待填】</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="group-title">手绘插画</div>
+        <div class="grid">
+          <div class="card">
+            <div class="card-img">插画封面待补</div>
+            <div class="card-body">
+              <div class="card-title">手绘作品【待填】</div>
+              <div class="card-desc">Procreate｜【描述待填】</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="group-title">PPT 设计</div>
+        <div class="grid">
+          <div class="card">
+            <div class="card-img">PPT封面待补</div>
+            <div class="card-body">
+              <div class="card-title">汇报PPT【待填】</div>
+              <div class="card-desc">版式与视觉设计｜【描述待填】</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="group-title">摄影作品｜安集海 / 燕雀湖 / 360摄影计划</div>
+        <div class="grid">
+          <div class="card">
+            <div class="card-img">安集海待补</div>
+            <div class="card-body">
+              <div class="card-title">安集海大峡谷</div>
+              <div class="card-desc">纪实摄影｜【描述待填】</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-img">燕雀湖待补</div>
+            <div class="card-body">
+              <div class="card-title">燕雀湖</div>
+              <div class="card-desc">风光摄影｜【描述待填】</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-img">360计划待补</div>
+            <div class="card-body">
+              <div class="card-title">360摄影计划</div>
+              <div class="card-desc">长期项目｜【描述待填】</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 个人总结 & 自荐 -->
+    <section class="closing">
+      <h2 class="section-title">About & Self Recommendation</h2>
+      <div class="self-note">
+        <p>【个人总结：可以写创作理念、擅长方向、求职意向】</p>
+        <p>【自荐语：简短真诚，面向求职】</p>
+        <div class="btn-group">
+          <a class="btn" href="assets/resume.pdf" target="_blank">完整简历</a>
+          <a class="btn" href="mailto:xxx@xxx.com">联系我</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // 自定义光标
+    const dot = document.getElementById('dot');
+    const ring = document.getElementById('ring');
+    document.addEventListener('mousemove', e => {
+      dot.style.left = e.clientX + 'px';
+      dot.style.top = e.clientY + 'px';
+      setTimeout(()=>{
+        ring.style.left = e.clientX + 'px';
+        ring.style.top = e.clientY + 'px';
+      }, 80);
+    })
+    document.querySelectorAll('a, .card, .filter-chip, .btn').forEach(el=>{
+      el.addEventListener('mouseenter', ()=>ring.classList.add('hover'))
+      el.addEventListener('mouseleave', ()=>ring.classList.remove('hover'))
+    })
+
+    // 筛选
+    const chips = document.querySelectorAll('.filter-chip');
+    const groups = document.querySelectorAll('.work-group');
+    chips.forEach(chip=>{
+      chip.onclick = ()=>{
+        chips.forEach(c=>c.classList.remove('active'));
+        chip.classList.add('active');
+        const filter = chip.dataset.filter;
+        groups.forEach(g=>{
+          if(filter === 'all' || g.dataset.cat === filter){
+            g.style.display = 'block';
+          }else{
+            g.style.display = 'none';
+          }
+        })
+      }
+    })
+  </script>
+</body>
+</html>
